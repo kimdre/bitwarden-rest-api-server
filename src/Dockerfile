@@ -34,7 +34,7 @@ RUN if [ -z "$BW_CLI_VERSION" ]; then \
     cp /usr/lib/${LIB_ARCH}/libstdc++.so.6 /tmp/lib/${LIB_ARCH}/ && \
     cp /usr/lib/${LIB_ARCH}/libgcc_s.so.1 /tmp/lib/${LIB_ARCH}/
 
-FROM gcr.io/distroless/base-debian13:debug-nonroot@sha256:b983ff12a94fb4db956f4c47ebdf2d4c759e56a3c2539be2b382a4ea0530607c
+FROM gcr.io/distroless/base-debian13:debug-nonroot@sha256:6cbd18b9563ec3bf2237bf04e56c2f6c1ff2ee6d26d097c431c7332e09cf48ac
 
 # Bitwarden CLI listens on this port for http requests
 EXPOSE 8087/tcp
