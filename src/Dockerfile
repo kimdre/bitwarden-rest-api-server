@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.29@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-FROM debian:sid@sha256:06889db0e48042b40d026b4505858812e4cb29f5cf7822189bb5be6522b4bee0 AS downloader
+FROM debian:sid@sha256:834adbbcec201d9167f7262435b37cc93fd5c90a5e2452c97707b853a24e7066 AS downloader
 
 WORKDIR /tmp
 
