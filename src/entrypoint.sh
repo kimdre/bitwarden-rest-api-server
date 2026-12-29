@@ -5,9 +5,11 @@ VAULT_SYNC_INTERVAL="${VAULT_SYNC_INTERVAL:-120}"
 
 vault_sync_loop() {
     while true; do
+        # Sync before the first sleep. A persisted vault can be outdated after a restart.
+        bw sync --force || echo "Vault sync failed"
+        echo
         echo "Next vault sync in $VAULT_SYNC_INTERVAL seconds"
         sleep "$VAULT_SYNC_INTERVAL"
-        bw sync --force; echo
     done
 }
 

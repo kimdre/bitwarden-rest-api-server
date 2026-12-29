@@ -68,6 +68,10 @@ The `/sync` endpoint synchronizes the vault with the Bitwarden server.
 By default, the vault is automatically synchronized every 120 seconds.
 To change the synchronization interval, you set the `VAULT_SYNC_INTERVAL` environment variable to a desired value in seconds (e.g., `VAULT_SYNC_INTERVAL=60` for 1 minute).
 
+The vault is also synchronized when the container starts. If a synchronization fails, it is retried after the next interval.
+
+The container becomes unhealthy if the last successful synchronization is older than three intervals plus 60 seconds (7 minutes by default). This check is skipped if `VAULT_SYNC_INTERVAL` is not a whole number of seconds.
+
 You can also trigger a manual synchronization using the following command:
 
 ```sh
