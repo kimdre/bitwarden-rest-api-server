@@ -49,10 +49,11 @@ COPY --from=downloader --chown=65532:65532 --chmod=0755 /tmp/bw /usr/local/bin/b
 COPY --from=downloader --chown=65532:65532 /tmp/data $BITWARDENCLI_APPDATA_DIR
 COPY --from=downloader /tmp/lib/ /usr/lib/
 COPY --chown=65532:65532 --chmod=0755 entrypoint.sh /entrypoint.sh
+COPY --chown=65532:65532 --chmod=0755 healthcheck.sh /healthcheck.sh
 
 ENTRYPOINT ["/entrypoint.sh"]
 
 USER 65532:65532
 
 HEALTHCHECK --start-period=15s --start-interval=5s --interval=10s --timeout=3s --retries=3 \
-    CMD ["/busybox/sh", "-ec", "status=\"$(/busybox/wget -qO- http://127.0.0.1:8087/status)\" && echo \"$status\" | /busybox/grep -Eq '\"success\"[[:space:]]*:[[:space:]]*true' && echo \"$status\" | /busybox/grep -Eq '\"status\"[[:space:]]*:[[:space:]]*\"unlocked\"'"]
+    CMD ["/healthcheck.sh"]
